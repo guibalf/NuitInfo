@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - NIRD</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loader-wrapper">
+        <canvas id="loaderCanvas" width="300" height="300"></canvas>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">NIRD</div>
+        <div class="nav-right">
+            <div class="global-score">
+                <span>🏆</span>
+                <span class="global-score-value">0</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="demarche.html">La Démarche</a></li>
+                <li><a href="laser.html">Laser Game</a></li>
+                <li><a href="rpg.html">RPG</a></li>
+                <li><a href="contact.html" style="color: var(--accent-color);">Contact</a></li>
+                <li><a href="options.html">Options</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Rejoignez la démarche</h1>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 2rem;">Vous êtes un établissement scolaire ou une
+            collectivité ? Contactez-nous pour en savoir plus sur la démarche NIRD.</p>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message envoyé (simulation) !');">
+            <input type="text" placeholder="Nom de l'établissement / Collectivité" required>
+            <input type="email" placeholder="Email de contact" required>
+            <input type="text" placeholder="Sujet" required>
+            <textarea rows="5" placeholder="Votre Message" required></textarea>
+            <button type="submit">Envoyer le message</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 La démarche NIRD. Tous droits réservés.</p>
+        <!-- Hidden Snake Trigger -->
+        <div id="snakeTrigger" class="snake-trigger" title="Jouer au Snake"></div>
+    </footer>
+
+    <!-- Snake Game Modal -->
+    <!-- Snake Game Modal avec sélection des modes -->
+    <div id="snakeModal" class="modal">
+        <!-- Menu de sélection des modes -->
+        <div id="snakeModeMenu" class="snake-mode-menu">
+            <h2>🐍 Snake Game</h2>
+            <p style="color: #94a3b8; margin-bottom: 2rem;">Sélectionnez les modes de jeu :</p>
+            
+            <div class="mode-options">
+                <label class="mode-checkbox">
+                    <input type="checkbox" id="modeInvisible">
+                    <span class="mode-label">
+                        <span class="mode-icon">👻</span>
+                        <span class="mode-name">Invisibilité</span>
+                        <span class="mode-desc">Le snake devient invisible aléatoirement</span>
+                    </span>
+                </label>
+                
+                <label class="mode-checkbox">
+                    <input type="checkbox" id="modeInverted">
+                    <span class="mode-label">
+                        <span class="mode-icon">⇄</span>
+                        <span class="mode-name">Inversion</span>
+                        <span class="mode-desc">Les contrôles s'inversent aléatoirement</span>
+                    </span>
+                </label>
+            </div>
+            
+            <div class="mode-buttons">
+                <button id="startSnakeGame" class="start-game-btn">Lancer la partie</button>
+                <button id="closeSnakeMenu" class="close-modal">Fermer</button>
+            </div>
+        </div>
+        
+        <!-- Jeu Snake (caché au départ) -->
+        <div id="snakeGameContainer" style="display: none;">
+            <div class="game-info">
+                <div>Score: <span id="score">0</span></div>
+                <div id="powerUpStatus" class="power-up-status"></div>
+            </div>
+            <canvas id="snakeCanvas" width="400" height="400"></canvas>
+            <button id="closeSnake" class="close-modal">Fermer</button>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Utilisez les flèches pour jouer</p>
+        </div>
+    </div>
+            <div id="powerUpStatus" class="power-up-status"></div>
+        </div>
+        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+        <button id="closeSnake" class="close-modal">Fermer</button>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Utilisez les flèches pour jouer</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG NIRD - Exploration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="rpg-body">
+    <!-- Loading Screen -->
+    <div class="loader-wrapper">
+        <canvas id="loaderCanvas" width="300" height="300"></canvas>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">NIRD</div>
+        <div class="nav-right">
+            <div class="global-score">
+                <span>🏆</span>
+                <span class="global-score-value">0</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="demarche.html">La Démarche</a></li>
+                <li><a href="laser.html">Laser Game</a></li>
+                <li><a href="rpg.html" style="color: var(--accent-color);">RPG</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="options.html">Options</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="rpgContainer">
+        <div class="rpg-intro" id="rpgIntro">
+            <h1>Exploration NIRD</h1>
+            <p>Explorez le monde de la NIRD et répondez aux questions !</p>
+            <ul style="list-style: none; margin-bottom: 2rem; color: #cbd5e1;">
+                <li>🌲 Zone Forêt - Découvrez les arbres</li>
+                <li>⛰️ Zone Montagne - Explorez les rochers</li>
+                <li>📋 Panneaux Quiz - Testez vos connaissances NIRD</li>
+            </ul>
+            <p style="font-size: 0.9rem; color: #94a3b8;">Utilisez les flèches du clavier pour vous déplacer</p>
+            <button id="startRpg">Commencer l'exploration</button>
+        </div>
+
+        <div id="rpgGame" style="display: none;">
+            <div id="rpgCanvas"></div>
+            <div id="rpgControls">
+                <p>Utilisez les flèches ← → ↑ ↓ pour vous déplacer</p>
+                <p>Appuyez sur ESPACE près d'un panneau pour répondre</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="quiz-container">
+            <h2 id="quizQuestion">Question</h2>
+            <div id="quizOptions" class="quiz-options"></div>
+            <button id="closeQuiz" class="close-modal">Fermer</button>
+        </div>
+    </div>
+
+    <!-- Hidden Snake Trigger -->
+    <div id="snakeTrigger" class="snake-trigger" style="position: fixed; bottom: 10px; right: 10px;"
+        title="Jouer au Snake"></div>
+
+    <!-- Snake Game Modal -->
+    <div id="snakeModal" class="modal">
+        <div class="game-info">
+            <div>Score: <span id="score">0</span></div>
+            <div id="powerUpStatus" class="power-up-status"></div>
+        </div>
+        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+        <button id="closeSnake" class="close-modal">Fermer</button>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Utilisez les flèches pour jouer</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

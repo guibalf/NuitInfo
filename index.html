@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La démarche NIRD - Numérique Inclusif, Responsable et Durable</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loader-wrapper">
+        <canvas id="loaderCanvas" width="300" height="300"></canvas>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">NIRD</div>
+        <div class="nav-right">
+            <div class="global-score">
+                <span>🏆</span>
+                <span class="global-score-value">0</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" style="color: var(--accent-color);">Accueil</a></li>
+                <li><a href="demarche.html">La Démarche</a></li>
+                <li><a href="laser.html">Laser Game</a></li>
+                <li><a href="rpg.html">RPG</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="options.html">Options</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Bienvenue sur NIRD</h1>
+            <h2>Apprendre le numérique responsable en s'amusant</h2>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h3 style="color: var(--secondary-accent); margin-top: 2rem;">Qu'est-ce que NIRD ?</h3>
+                <p>NIRD signifie <strong>Numérique Inclusif, Responsable et Durable</strong>. C'est une démarche qui
+                    vise à
+                    promouvoir un usage du numérique plus éthique, écologique et accessible à tous.</p>
+
+                <h3 style="color: var(--secondary-accent); margin-top: 2rem;">Pourquoi ce site ?</h3>
+                <p>Ce site a été créé pour vous permettre d'<strong>apprendre de façon ludique</strong> les principes de
+                    la
+                    démarche NIRD. À travers des mini-jeux interactifs et des quiz, vous découvrirez :</p>
+
+                <ul style="text-align: left; max-width: 600px; margin: 1.5rem auto; color: #cbd5e1; line-height: 1.8;">
+                    <li>🤝 <strong>L'inclusion numérique</strong> : rendre la technologie accessible à tous</li>
+                    <li>🛡️ <strong>La responsabilité</strong> : protéger les données et la vie privée</li>
+                    <li>🌱 <strong>La durabilité</strong> : lutter contre l'obsolescence programmée</li>
+                    <li>🐧 <strong>Les logiciels libres</strong> : reprendre le contrôle de nos outils</li>
+                </ul>
+
+                <h3 style="color: var(--secondary-accent); margin-top: 2rem;">Comment ça marche ?</h3>
+                <p>Explorez les différentes pages du site, jouez aux mini-jeux cachés, répondez aux quiz et accumulez
+                    des points !
+                    Chaque activité vous fera découvrir un aspect de la démarche NIRD tout en vous amusant.</p>
+
+                <p style="margin-top: 2rem; font-size: 1.2rem; color: var(--accent-color);">
+                    🎮 Prêt à commencer l'aventure ?
+                </p>
+            </div>
+
+            <button onclick="window.location.href='demarche.html'" style="margin-top: 2rem;">Commencer à jouer
+                !</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 La démarche NIRD. Tous droits réservés.</p>
+        <!-- Hidden Snake Trigger -->
+        <div id="snakeTrigger" class="snake-trigger" title="Jouer au Snake"></div>
+    </footer>
+
+    <!-- Snake Game Modal avec sélection des modes -->
+    <div id="snakeModal" class="modal">
+        <!-- Menu de sélection des modes -->
+        <div id="snakeModeMenu" class="snake-mode-menu">
+            <h2>🐍 Snake Game</h2>
+            <p style="color: #94a3b8; margin-bottom: 2rem;">Sélectionnez les modes de jeu :</p>
+
+            <div class="mode-options">
+                <label class="mode-checkbox">
+                    <input type="checkbox" id="modeInvisible">
+                    <span class="mode-label">
+                        <span class="mode-icon">👻</span>
+                        <span class="mode-name">Invisibilité</span>
+                        <span class="mode-desc">Le snake devient invisible aléatoirement</span>
+                    </span>
+                </label>
+
+                <label class="mode-checkbox">
+                    <input type="checkbox" id="modeInverted">
+                    <span class="mode-label">
+                        <span class="mode-icon">⇄</span>
+                        <span class="mode-name">Inversion</span>
+                        <span class="mode-desc">Les contrôles s'inversent aléatoirement</span>
+                    </span>
+                </label>
+
+                <label class="mode-checkbox">
+                    <input type="checkbox" id="modeRandomControls">
+                    <span class="mode-label">
+                        <span class="mode-icon">🎲</span>
+                        <span class="mode-name">Aléatoire</span>
+                        <span class="mode-desc">Les touches changent aléatoirement</span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="mode-buttons">
+                <button id="startSnakeGame" class="start-game-btn">Lancer la partie</button>
+                <button id="closeSnakeMenu" class="close-modal">Fermer</button>
+            </div>
+        </div>
+
+        <!-- Jeu Snake (caché au départ) -->
+        <div id="snakeGameContainer" style="display: none;">
+            <div class="game-info">
+                <div>Score: <span id="score">0</span></div>
+                <div id="powerUpStatus" class="power-up-status"></div>
+            </div>
+            <canvas id="snakeCanvas" width="400" height="400"></canvas>
+            <button id="closeSnake" class="close-modal">Fermer</button>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Utilisez les flèches pour jouer</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
