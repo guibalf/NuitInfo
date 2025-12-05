@@ -1024,3 +1024,58 @@ if (rpgContainer) {
     }
 }
 
+
+// Contact Form Logic
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const btn = contactForm.querySelector('button');
+        const originalText = btn.innerText;
+
+        // Loading state
+        btn.innerText = 'Envoi en cours...';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+
+        // Simulate sending
+        setTimeout(() => {
+            btn.innerText = 'Message envoyé ! ✅';
+            btn.style.backgroundColor = '#22c55e';
+
+            // Reset form
+            contactForm.reset();
+
+            // Show success feedback
+            const feedback = document.createElement('div');
+            feedback.style.position = 'fixed';
+            feedback.style.top = '20px';
+            feedback.style.left = '50%';
+            feedback.style.transform = 'translateX(-50%)';
+            feedback.style.backgroundColor = '#22c55e';
+            feedback.style.color = 'white';
+            feedback.style.padding = '1rem 2rem';
+            feedback.style.borderRadius = '30px';
+            feedback.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+            feedback.style.zIndex = '1000';
+            feedback.style.animation = 'popInCenter 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            feedback.innerText = 'Votre message a bien été reçu !';
+
+            document.body.appendChild(feedback);
+
+            setTimeout(() => {
+                feedback.style.opacity = '0';
+                feedback.style.transition = 'opacity 0.5s';
+                setTimeout(() => feedback.remove(), 500);
+
+                // Reset button
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.style.backgroundColor = '';
+            }, 3000);
+
+        }, 1500);
+    });
+}

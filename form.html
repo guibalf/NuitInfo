@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création de Compte (Bonne Chance)</title>
+    <link rel="stylesheet" href="style-1.css">
+    <!-- Google Fonts for that extra annoyance -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Créer un Compte</h1>
+        <p class="subtitle">C'est rapide et facile ! (Non)</p>
+
+        <form id="annoyingForm" onsubmit="return false;">
+            <!-- Name Section -->
+            <div class="form-group">
+                <label>Nom d'utilisateur :</label>
+                <input type="text" id="username" readonly placeholder="Cliquez sur le clavier ->">
+                <div id="virtual-keyboard" class="keyboard"></div>
+            </div>
+
+            <!-- Phone Section -->
+            <div class="form-group">
+                <label>Numéro de téléphone :</label>
+                <div class="phone-controls">
+                    <input type="text" id="phone" value="" readonly placeholder="Saisissez en binaire...">
+                    <button type="button" id="btn-0" class="btn-annoy">0</button>
+                    <button type="button" id="btn-1" class="btn-annoy">1</button>
+                    <button type="button" id="btn-reset" class="btn-danger">Oups (Reset)</button>
+                </div>
+                <div id="phone-decimal">Numéro actuel : 0</div>
+                <small>Astuce : Le numéro est en binaire. Bon courage.</small>
+            </div>
+
+            <!-- Date of Birth Section -->
+            <div class="form-group">
+                <label>Date de Naissance :</label>
+                <div class="dob-controls">
+                    <select id="dob-day"></select>
+                    <select id="dob-month"></select>
+                    <select id="dob-year"></select>
+                </div>
+            </div>
+
+            <!-- Address/Coordinates Section -->
+            <div class="form-group">
+                <label>Adresse (cliquez sur la carte) :</label>
+                <div id="map-container" style="position: relative; display: inline-block; cursor: crosshair;">
+                    <img id="world-map" src="world_map_1764913859959.png" alt="Carte du monde"
+                        style="max-width: 100%; border: 2px solid #333;">
+                </div>
+                <div id="coordinates-display" style="margin-top: 10px; font-family: monospace;">
+                    Latitude: <span id="lat-display">--</span><br>
+                    Longitude: <span id="lon-display">--</span>
+                </div>
+                <small>Astuce : Cliquez précisément sur votre emplacement.</small>
+            </div>
+
+            <!-- Password Section -->
+            <div class="form-group">
+                <label>Mot de passe :</label>
+                <input type="password" id="password">
+                <div id="password-feedback" class="feedback">Force : Inexistante</div>
+                <ul class="requirements">
+                    <li id="req-length">Exactement 17 caractères</li>
+                    <li id="req-emoji">Au moins 1 emoji</li>
+                    <li id="req-prime">Contient un nombre premier (juste pour rire)</li>
+                    <li id="req-minute">Contient la minute actuelle (ex: "42" s'il est 10h42)</li>
+                    <li id="req-no-e">Ne contient PAS la lettre 'e' (interdit !)</li>
+                    <li id="req-cyrillic">Contient un caractère cyrillique (ex: Д, ж, ю)</li>
+                    <li id="req-sum25">La somme des chiffres doit faire exactement 25</li>
+                    <li id="req-password">Contient le mot "password" (sécurité !)</li>
+                    <li id="req-no-01">Ne contient PAS les chiffres '0' ou '1'</li>
+                    <li id="req-2upper">Contient exactement 2 lettres majuscules</li>
+                </ul>
+            </div>
+
+            <!-- Terms & Conditions Cascade Section -->
+            <div class="form-group">
+                <label>Conditions d'utilisation :</label>
+                <div id="checkbox-container"></div>
+            </div>
+
+            <!-- Submit Section -->
+            <div class="form-group submit-area">
+                <button type="submit" id="submit-btn">Créer mon compte</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="sc.js"></script>
+</body>
+
+</html>
